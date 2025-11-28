@@ -1,0 +1,26 @@
+<section id="portfolio" class="py-16 lg:py-24 bg-gray-50">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <h2 class="text-3xl lg:text-4xl font-extrabold text-gray-900">{{ portfolioData.title }}</h2>
+      <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">{{ portfolioData.intro_text }}</p>
+      <div class="mt-4 w-24 h-1.5 bg-primary mx-auto rounded-full"></div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      @for (item of portfolioData.list; track item.title) {
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden group transition-all duration-300 hover:shadow-2xl hover:-translate-y-2">
+          <div class="relative">
+            <img [src]="item.image" alt="{{ item.title }}" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-105">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 p-6">
+               <span class="inline-block bg-primary text-white text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">{{ item.client_sector }}</span>
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-gray-800 mb-2 h-14">{{ item.title }}</h3>
+            <p class="text-gray-600 leading-relaxed text-sm">{{ item.description }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

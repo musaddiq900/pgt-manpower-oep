@@ -1,0 +1,16 @@
+<section class="py-16 lg:py-20 bg-secondary text-white">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl lg:text-4xl font-extrabold">{{ statsData.title }}</h2>
+      <p class="text-primary-200/80 mt-2">A testament to our dedication and success.</p>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center md:divide-x md:divide-white/20">
+      @for (figure of statsData.figures; track figure.label) {
+        <div class="flex flex-col items-center justify-center">
+          <p class="text-4xl lg:text-5xl font-bold">{{ figure.number }}</p>
+          <p class="text-lg text-white/80 mt-2">{{ figure.label }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>

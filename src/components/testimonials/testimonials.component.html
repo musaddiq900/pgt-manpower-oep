@@ -1,0 +1,19 @@
+<section id="testimonials" class="py-16 lg:py-24 bg-secondary">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <h2 class="text-3xl lg:text-4xl font-extrabold text-white">{{ testimonialsData.title }}</h2>
+      <div class="mt-4 w-24 h-1.5 bg-primary mx-auto rounded-full"></div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      @for (testimonial of testimonialsData.list; track testimonial.name) {
+        <div class="bg-white/10 p-8 rounded-xl shadow-lg flex flex-col items-center text-center text-white relative backdrop-blur-sm">
+          <div class="absolute top-4 right-4 text-white/10 text-8xl font-serif select-none">“</div>
+          <img [src]="testimonial.photo" alt="{{ testimonial.name }}" class="w-24 h-24 rounded-full object-cover mb-4 border-4 border-primary/50 shadow-lg">
+          <p class="text-gray-200 italic mb-6 z-10">"{{ testimonial.feedback }}"</p>
+          <div class="font-bold text-white mt-auto">{{ testimonial.name }}</div>
+          <div class="text-sm text-gray-300">{{ testimonial.position }}, {{ testimonial.country }}</div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

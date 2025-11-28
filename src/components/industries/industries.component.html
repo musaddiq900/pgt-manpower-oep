@@ -1,0 +1,26 @@
+<section id="industries" class="py-16 lg:py-24 bg-gray-50">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <h2 class="text-3xl lg:text-4xl font-extrabold text-gray-900">{{ industriesData.title }}</h2>
+      <p class="mt-4 max-w-3xl text-lg text-gray-600 mx-auto leading-relaxed">{{ industriesData.intro_text }}</p>
+      <div class="mt-4 w-24 h-1.5 bg-primary mx-auto rounded-full"></div>
+    </div>
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <div class="flex flex-wrap gap-3 justify-center">
+        @for (industry of industriesData.list; track industry) {
+          <span class="bg-white text-secondary font-medium py-2 px-4 rounded-full shadow-sm border border-gray-200 flex items-center">
+             <svg class="h-5 w-5 mr-2 text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+            </svg>
+            {{ industry }}
+          </span>
+        }
+      </div>
+      <div class="grid grid-cols-2 grid-rows-2 gap-4 h-96">
+          <img src="https://picsum.photos/seed/industry1/400/300" alt="Industry 1" class="rounded-xl shadow-lg object-cover w-full h-full col-span-1 row-span-2">
+          <img src="https://picsum.photos/seed/industry2/400/300" alt="Industry 2" class="rounded-xl shadow-lg object-cover w-full h-full col-span-1 row-span-1">
+          <img src="https://picsum.photos/seed/industry3/400/300" alt="Industry 3" class="rounded-xl shadow-lg object-cover w-full h-full col-span-1 row-span-1">
+      </div>
+    </div>
+  </div>
+</section>

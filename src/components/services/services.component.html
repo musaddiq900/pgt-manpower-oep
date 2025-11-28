@@ -1,0 +1,24 @@
+<section id="services" class="py-16 lg:py-24 bg-white">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <h2 class="text-3xl lg:text-4xl font-extrabold text-gray-900">{{ servicesData.title }}</h2>
+      <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">{{ servicesData.intro_text }}</p>
+      <div class="mt-4 w-24 h-1.5 bg-primary mx-auto rounded-full"></div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      @for (service of servicesData.list; track service.id) {
+        <div class="bg-gray-50/80 p-8 rounded-xl shadow-sm group transition-all duration-300 hover:shadow-xl hover:bg-white hover:-translate-y-2">
+          <div class="flex-shrink-0">
+             <div class="flex items-center justify-center h-16 w-16 rounded-2xl bg-primary text-white transition-all duration-300 group-hover:scale-110 group-hover:rotate-6">
+                <img [src]="service.icon" alt="{{service.title}} icon" class="h-12 w-12 rounded-lg object-cover">
+             </div>
+          </div>
+          <div class="mt-6">
+            <h3 class="text-xl font-bold text-gray-900">{{ service.title }}</h3>
+            <p class="mt-2 text-base text-gray-600 leading-relaxed">{{ service.description }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

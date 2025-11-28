@@ -1,0 +1,42 @@
+<section id="about" class="py-16 lg:py-24 bg-gray-50">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+      <div class="order-2 lg:order-1">
+        <h2 class="text-3xl lg:text-4xl font-extrabold text-gray-900 mb-4">{{ aboutData.title }}</h2>
+        <div class="w-24 h-1.5 bg-primary mb-6 rounded-full"></div>
+        <p class="text-gray-600 mb-6 leading-relaxed">{{ aboutData.intro_text }}</p>
+        
+        <div class="space-y-6">
+          <div>
+            <h3 class="text-2xl font-bold text-gray-800 mb-2 flex items-center">
+              <span class="text-primary mr-3">&#10022;</span>
+              {{ aboutData.mission.title }}
+            </h3>
+            <p class="text-gray-600 leading-relaxed border-l-4 border-primary/20 pl-4">{{ aboutData.mission.text }}</p>
+          </div>
+
+          <div>
+            <h3 class="text-2xl font-bold text-gray-800 mb-2 flex items-center">
+              <span class="text-primary mr-3">&#128205;</span>
+              {{ aboutData.vision.title }}
+            </h3>
+            <p class="text-gray-600 leading-relaxed border-l-4 border-primary/20 pl-4">{{ aboutData.vision.text }}</p>
+          </div>
+        </div>
+      </div>
+       <div class="order-1 lg:order-2">
+        <img [src]="aboutData.about_image" alt="About PGT ManPower OEP" class="rounded-xl shadow-2xl w-full h-auto object-cover">
+      </div>
+    </div>
+    <div class="mt-20">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+        @for(value of aboutData.values; track value.title) {
+          <div class="bg-white p-8 rounded-xl shadow-md transition-all duration-300 hover:shadow-xl hover:-translate-y-1.5">
+            <h4 class="text-xl font-bold text-primary mb-2">{{value.title}}</h4>
+            <p class="text-gray-600">{{value.description}}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

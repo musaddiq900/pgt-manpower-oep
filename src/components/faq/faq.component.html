@@ -1,0 +1,30 @@
+<section id="faq" class="py-16 lg:py-24 bg-white">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <h2 class="text-3xl lg:text-4xl font-extrabold text-gray-900">{{ faqData.title }}</h2>
+      <div class="mt-4 w-24 h-1.5 bg-primary mx-auto rounded-full"></div>
+    </div>
+    <div class="max-w-3xl mx-auto space-y-4">
+      @for (item of faqData.list; track item.question; let i = $index) {
+        <div class="bg-gray-50/80 rounded-lg shadow-sm border border-gray-200/80 overflow-hidden">
+          <button (click)="toggle(i)" class="w-full text-left p-6 flex justify-between items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+            <span class="text-lg font-semibold" [class]="activeIndex() === i ? 'text-primary' : 'text-gray-800'">
+              {{ item.question }}
+            </span>
+            <svg class="w-6 h-6 text-gray-500 transition-transform duration-300 flex-shrink-0"
+                 [class.rotate-180]="activeIndex() === i"
+                 [class.text-primary]="activeIndex() === i"
+                 fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
+          @if (activeIndex() === i) {
+            <div class="px-6 pb-6 border-t border-gray-200">
+              <p class="text-gray-600 pt-4 leading-relaxed">{{ item.answer }}</p>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</section>
